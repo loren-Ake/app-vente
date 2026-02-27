@@ -23,11 +23,17 @@ pipeline {
                 sh 'npm run build'
             }
         }
+
+        stage('Deploiement') {
+            steps {
+                sh 'cp -r dist/app-vente/* /deploy/'
+            }
+        }
     }
 
     post {
         success {
-            echo 'Pipeline reussie !'
+            echo 'Pipeline reussie et application deployee !'
         }
         failure {
             echo 'Pipeline echouee !'
